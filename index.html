@@ -964,6 +964,18 @@
                 <i class="fas fa-play"></i>
             </button>
         </div>
+        <div class="showreel-video">
+            <video src="video3.mp4" poster="editorial-urban-collection.jpeg" preload="metadata"></video>
+            <button class="showreel-play" aria-label="Play or pause showreel 4">
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
+        <div class="showreel-video">
+            <video src="video4.mp4" poster="editorial-monochrome.jpeg" preload="metadata"></video>
+            <button class="showreel-play" aria-label="Play or pause showreel 5">
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
     </section>
 
     <!-- Contact -->
@@ -1161,7 +1173,8 @@
             }
 
             // ========== SHOWREEL PLAY BUTTONS ==========
-            document.querySelectorAll('.showreel-video').forEach(container => {
+            const showreelItems = Array.from(document.querySelectorAll('.showreel-video'));
+            showreelItems.forEach(container => {
                 const video = container.querySelector('video');
                 const btn = container.querySelector('.showreel-play');
                 const icon = btn ? btn.querySelector('i') : null;
@@ -1172,8 +1185,15 @@
                 };
 
                 btn.addEventListener('click', () => {
-                    if (video.paused) video.play();
-                    else video.pause();
+                    if (video.paused) {
+                        showreelItems.forEach(other => {
+                            const otherVideo = other.querySelector('video');
+                            if (otherVideo && otherVideo !== video) otherVideo.pause();
+                        });
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
                 });
                 video.addEventListener('play', () => setPlayIcon(true));
                 video.addEventListener('pause', () => setPlayIcon(false));
