@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parvesh Roshan S | Professional Model Portfolio</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ========== RESET & VARIABLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #666;
+            --accent: #c9a959;
+            --light-bg: #fafafa;
+            --dark-bg: #1a1a1a;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .admin-btn {
+            background: var(--primary);
+            color: var(--white) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .admin-btn i { font-size: 0.8rem; }
+        .admin-btn:hover { background: #333; }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: var(--white);
+            padding: 2rem;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            transform: translateY(-150%);
+            transition: transform 0.3s ease;
+        }
+        .mobile-menu.active { transform: translateY(0); }
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0.5rem 0;
+            width: 100%;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        /* ========== HERO ========== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('fashion-avant-garde.jpeg');
+            background-size: cover;
+            background-position: center 30%;
+            background-attachment: fixed;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 5% 8rem 5%;
+            color: var(--white);
+        }
+        .hero-content {
+            max-width: 900px;
+            animation: slideUp 1s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .hero-name {
+            font-size: 5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .hero-subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        .hero-quick-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            flex-wrap: wrap;
+        }
+        .hero-quick-stats span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            flex-wrap: wrap;
+        }
+        .hero-stats span {
+            border-right: 1px solid rgba(255,255,255,0.3);
+            padding-right: 2.5rem;
+        }
+        .hero-stats span:last-child { border-right: none; }
+        /* ========== GALLERY ========== */
+        .gallery {
+            padding: 6rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: var(--transition);
+            color: var(--secondary);
+        }
+        .filter-btn:hover,
+        .filter-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--accent);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item img[src="fashion-black-white.jpeg"] {
+            object-fit: contain;
+            object-position: center;
+            background: #111;
+        }
+        .gallery-item img[src="runway-fashion-week.jpeg"] {
+            object-fit: contain;
+            object-position: 40% 50%;
+            background: #111;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: var(--white);
+            padding: 2rem 1rem 1.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+        .gallery-item-overlay h3 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+        .gallery-item-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .load-more-container { text-align: center; margin-top: 3rem; }
+        .load-more-btn {
+            background: none;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .load-more-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        /* ========== ABOUT ========== */
+        .about {
+            padding: 6rem 5%;
+            background: var(--white);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .about-image {
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .about-image:hover img { transform: scale(1.05); }
+        .about-content h2 {
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            position: relative;
+        }
+        .about-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+        }
+        .about-content p {
+            color: #444;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .highlight {
+            text-align: center;
+            padding: 1rem;
+            background: #f8f8f8;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        .highlight:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        .highlight i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .highlight span {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .experience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .exp-tag {
+            background: #f0f0f0;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .exp-tag:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        /* ========== MEASUREMENTS ========== */
+        .measurements-section {
+            padding: 6rem 5%;
+            background: #f8f8f8;
+        }
+        .measurements-container {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .measurement-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .measurement-card:hover { transform: translateY(-5px); }
+        .measurement-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .measurement-header i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        .measurement-header h3 {
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        .measurement-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .measurement-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .measurement-item .label {
+            font-size: 0.85rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.25rem;
+        }
+        .measurement-item .value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        /* ========== SHOWREEL ========== */
+        .showreel {
+            padding: 6rem 5%;
+            background: var(--dark-bg);
+            color: var(--white);
+            text-align: center;
+        }
+        .section-subtitle {
+            color: #999;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        .showreel-video {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: var(--shadow);
+        }
+        .showreel-video + .showreel-video { margin-top: 2rem; }
+        .showreel-video video {
+            width: 100%;
+            height: auto;
+            display: block;
+            pointer-events: none;
+        }
+        .showreel-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            background: rgba(0,0,0,0.6);
+            color: var(--white);
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .showreel-play:hover { background: rgba(0,0,0,0.8); }
+        /* ========== CONTACT ========== */
+        .contact {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+        .contact-container {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+        }
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .info-card {
+            background: #f8f8f8;
+            padding: 2rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+        .info-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .info-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .info-card p, .info-card a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        .info-card a:hover { color: var(--accent); }
+        .contact-form-container {
+            background: #f8f8f8;
+            padding: 2.5rem;
+            border-radius: 8px;
+        }
+        .contact-form-container h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .form-group { width: 100%; }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .submit-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-radius: 4px;
+        }
+        .submit-btn:hover { background: var(--accent); }
+        .form-message {
+            padding: 1rem;
+            border-radius: 4px;
+            display: none;
+        }
+        .form-message.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .form-message.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #999;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+        .footer-links a:hover { color: var(--white); }
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-social a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        .footer-copyright {
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+        }
+        /* ========== BACK TO TOP ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 999;
+            transition: var(--transition);
+        }
+        .back-to-top:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        .back-to-top.show { display: flex; }
+        /* ========== ADMIN MODAL ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .modal h2 { margin-bottom: 1.5rem; }
+        .modal input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .modal button {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--accent);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .modal-error {
+            color: red;
+            margin-top: 0.5rem;
+        }
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero-name { font-size: 4rem; }
+            .about { grid-template-columns: 1fr; }
+            .contact-container { grid-template-columns: 1fr; }
+            .contact-info { grid-template-columns: repeat(4,1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .mobile-menu { display: flex; }
+            .hero-name { font-size: 2.8rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .hero-quick-stats { flex-direction: column; gap: 1rem; }
+            .hero-stats { gap: 1rem; }
+            .hero-stats span { border-right: none; padding-right: 0; }
+            .about-highlights { grid-template-columns: repeat(2,1fr); }
+            .contact-info { grid-template-columns: repeat(2,1fr); }
+            .measurements-container { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .hero-name { font-size: 2.2rem; }
+            .gallery-filters { gap: 1rem; }
+            .filter-btn { font-size: 0.85rem; }
+            .contact-info { grid-template-columns: 1fr; }
+        }
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gallery-item { animation: fadeIn 0.6s ease forwards; }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--accent);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">PARVESH ROSHAN S</div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#measurements" class="nav-link">Measurements</a>
+                <a href="#showreel" class="nav-link">Showreel</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#" class="admin-btn" id="adminBtn"><i class="fas fa-lock"></i> Admin</a>
+            </div>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#measurements">Measurements</a>
+        <a href="#showreel">Showreel</a>
+        <a href="#contact">Contact</a>
+        <a href="#" id="mobileAdminBtn">Admin Login</a>
+    </div>
+
+    <!-- Admin Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Admin Login</h2>
+            <div id="modalError" class="modal-error"></div>
+            <input type="text" id="adminUsername" placeholder="Username" value="parvesh">
+            <input type="password" id="adminPassword" placeholder="Password" value="password">
+            <button id="modalLoginBtn">Login</button>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-name">Parvesh Roshan S</h1>
+            <div class="hero-subtitle">Commercial • Print • Brand Promotions • Fitness</div>
+            <div class="hero-quick-stats">
+                <span><i class="fas fa-venus-mars"></i> Male</span>
+                <span><i class="fas fa-calendar"></i> 22 Years</span>
+                <span><i class="fas fa-location-dot"></i> Erode, Tamil Nadu</span>
+            </div>
+            <div class="hero-stats">
+                <span>Height 174 cm</span>
+                <span>Chest 41"</span>
+                <span>Waist 37"</span>
+                <span>Shoes 11</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Portfolio Gallery</h2>
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="editorial">Editorial</button>
+            <button class="filter-btn" data-filter="commercial">Commercial</button>
+            <button class="filter-btn" data-filter="fashion">Fashion</button>
+            <button class="filter-btn" data-filter="runway">Runway</button>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- About (UPDATED with your exact text) -->
+    <section id="about" class="about">
+        <div class="about-image">
+            <img src="about-portrait.jpeg" alt="Parvesh Roshan S">
+        </div>
+        <div class="about-content">
+            <h2>About Me</h2>
+            <p>I'm a 22-year-old professional model based in Erode, Tamil Nadu, with a passion for fashion photography and commercial campaigns. With 4+ years of experience in the industry, I've worked with leading photographers and brands across South India. My versatile look and professional attitude make me suitable for editorial, commercial, and fashion projects.</p>
+            <div class="about-highlights">
+                <div class="highlight"><i class="fas fa-camera"></i><span>25+ Campaigns</span></div>
+                <div class="highlight"><i class="fas fa-users"></i><span>3 Agencies</span></div>
+                <div class="highlight"><i class="fas fa-globe"></i><span>6 Cities</span></div>
+                <div class="highlight"><i class="fas fa-trophy"></i><span>8 Awards</span></div>
+            </div>
+            <div class="experience-tags">
+                <span class="exp-tag">Vogue India</span>
+                <span class="exp-tag">Lakme Fashion Week</span>
+                <span class="exp-tag">Blender's Pride</span>
+                <span class="exp-tag">Peter England</span>
+                <span class="exp-tag">Allen Solly</span>
+                <span class="exp-tag">Van Heusen</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Measurements -->
+    <section id="measurements" class="measurements-section">
+        <h2 class="section-title">Measurements & Stats</h2>
+        <div class="measurements-container">
+            <div class="measurement-card">
+                <div class="measurement-header"><i class="fas fa-user"></i><h3>Personal Details</h3></div>
+                <div class="measurement-grid">
+                    <div class="measurement-item"><span class="label">Age:</span><span class="value">22 Years</span></div>
+                    <div class="measurement-item"><span class="label">Gender:</span><span class="value">Male</span></div>
+                    <div class="measurement-item"><span class="label">Location:</span><span class="value">Erode, Tamil Nadu</span></div>
+                    <div class="measurement-item"><span class="label">Languages:</span><span class="value">Tamil, English, Hindi</span></div>
+                </div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-header"><i class="fas fa-ruler"></i><h3>Body Measurements</h3></div>
+                <div class="measurement-grid">
+                    <div class="measurement-item"><span class="label">Height:</span><span class="value">174 cm (5'8.5")</span></div>
+                    <div class="measurement-item"><span class="label">Weight:</span><span class="value">80 kg</span></div>
+                    <div class="measurement-item"><span class="label">Chest:</span><span class="value">41 inches</span></div>
+                    <div class="measurement-item"><span class="label">Waist:</span><span class="value">37 inches</span></div>
+                    <div class="measurement-item"><span class="label">Shoulder:</span><span class="value">19 inches</span></div>
+                    <div class="measurement-item"><span class="label">Shoe Size:</span><span class="value">11 (US) / 44 (EU)</span></div>
+                </div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-header"><i class="fas fa-palette"></i><h3>Features</h3></div>
+                <div class="measurement-grid">
+                    <div class="measurement-item"><span class="label">Hair Color:</span><span class="value">Black</span></div>
+                    <div class="measurement-item"><span class="label">Eye Color:</span><span class="value">Black</span></div>
+                    <div class="measurement-item"><span class="label">Skin Tone:</span><span class="value">Medium Brown</span></div>
+                    <div class="measurement-item"><span class="label">Body Type:</span><span class="value">Athletic</span></div>
+                </div>
+            </div>
+            <div class="measurement-card">
+                <div class="measurement-header"><i class="fas fa-chart-line"></i><h3>Professional Stats</h3></div>
+                <div class="measurement-grid">
+                    <div class="measurement-item"><span class="label">Experience:</span><span class="value">4+ Years</span></div>
+                    <div class="measurement-item"><span class="label">Campaigns:</span><span class="value">25+</span></div>
+                    <div class="measurement-item"><span class="label">Runway Shows:</span><span class="value">12+</span></div>
+                    <div class="measurement-item"><span class="label">Magazine Covers:</span><span class="value">5+</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showreel (UPDATED: removed broken iframe, added clickable placeholder) -->
+    <section id="showreel" class="showreel">
+        <h2 class="section-title">Showreel</h2>
+        <p class="section-subtitle">Watch my latest work and campaigns</p>
+        <div class="showreel-video">
+            <video src="video.mp4" poster="fashion-avant-garde.jpeg" preload="metadata"></video>
+            <button class="showreel-play" aria-label="Play or pause showreel 1">
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
+        <div class="showreel-video">
+            <video src="video1.mp4" poster="runway-fashion-week.jpeg" preload="metadata"></video>
+            <button class="showreel-play" aria-label="Play or pause showreel 2">
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
+        <div class="showreel-video">
+            <video src="video2.mp4" poster="fashion-black-white.jpeg" preload="metadata"></video>
+            <button class="showreel-play" aria-label="Play or pause showreel 3">
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Book Parvesh</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-card"><i class="fas fa-map-marker-alt"></i><h3>Location</h3><p>Erode, Tamil Nadu<br>India - 638001</p></div>
+                <div class="info-card"><i class="fas fa-phone"></i><h3>Phone</h3><p><a href="tel:+919080268381">+91 90802 68381</a></p></div>
+                <div class="info-card"><i class="fas fa-envelope"></i><h3>Email</h3><p><a href="mailto:parvesh.roshan@model.com">parvesh.roshan@model.com</a></p></div>
+                <div class="info-card"><i class="fab fa-instagram"></i><h3>Instagram</h3><p><a href="https://instagram.com/cneifurisk" target="_blank">@cneifurisk</a></p></div>
+            </div>
+            <div class="contact-form-container">
+                <h3>Send Booking Inquiry</h3>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group"><input type="text" id="name" name="name" placeholder="Your Name" required></div>
+                    <div class="form-group"><input type="email" id="email" name="email" placeholder="Your Email" required></div>
+                    <div class="form-group"><input type="text" id="company" name="company" placeholder="Company/Brand Name"></div>
+                    <div class="form-group">
+                        <select id="inquiryType" name="inquiryType" required>
+                            <option value="">Select Inquiry Type</option>
+                            <option value="photoshoot">Photoshoot</option>
+                            <option value="runway">Runway Show</option>
+                            <option value="campaign">Campaign</option>
+                            <option value="event">Event</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea></div>
+                    <div class="form-group"><button type="submit" class="submit-btn">Send Inquiry <i class="fas fa-paper-plane"></i></button></div>
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">PARVESH ROSHAN S</div>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About</a>
+                <a href="#measurements">Measurements</a>
+                <a href="#showreel">Showreel</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-social">
+                <a href="https://instagram.com/cneifurisk" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+            <div class="footer-copyright"><p>© 2026 Parvesh Roshan S. All rights reserved. | Professional Model Portfolio</p></div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="back-to-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        (function() {
+            // ========== DATA ==========
+            const galleryData = [
+                { category: 'editorial', title: 'Urban Collection', location: 'Mumbai', img: 'editorial-urban-collection.jpeg' },
+                { category: 'fashion', title: 'Minimalist', location: 'Vogue', img: 'fashion-minimalist.jpeg' },
+                { category: 'commercial', title: 'Summer Style', location: 'Campaign', img: 'commercial-summer-style.jpeg' },
+                { category: 'editorial', title: 'Street Style', location: 'NYC', img: 'editorial-street-style.jpeg' },
+                { category: 'fashion', title: 'Black & White', location: 'Milan', img: 'fashion-black-white.jpeg' },
+                { category: 'commercial', title: 'Athleisure', location: 'Sportswear', img: 'commercial-athleisure.jpeg' },
+                { category: 'runway', title: 'Fashion Week', location: 'Lakme', img: 'runway-fashion-week.jpeg' },
+                { category: 'editorial', title: 'Coastal', location: 'Goa', img: 'editorial-coastal.jpeg' },
+                { category: 'fashion', title: 'Formal Edit', location: 'Chennai', img: 'fashion-formal-edit.jpeg' },
+                { category: 'commercial', title: 'Denim Vibes', location: 'Bangalore', img: 'commercial-denim-vibes.jpeg' },
+                { category: 'runway', title: 'Designer Show', location: 'Delhi', img: 'runway-designer-show.jpeg' },
+                { category: 'editorial', title: 'Monochrome', location: 'Kolkata', img: 'editorial-monochrome.jpeg' },
+                { category: 'fashion', title: 'Avant Garde', location: 'Paris', img: 'fashion-avant-garde.jpeg' },
+                { category: 'commercial', title: 'Watch Campaign', location: 'Mumbai', img: 'commercial-watch-campaign.jpeg' },
+                { category: 'runway', title: 'Closing Act', location: 'London', img: 'runway-closing-act.jpeg' }
+            ];
+            let currentFilter = 'all';
+
+            // ========== MOBILE MENU ==========
+            const menuToggle = document.querySelector('.menu-toggle');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const menuIcon = menuToggle?.querySelector('i');
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    mobileMenu.classList.toggle('active');
+                    if (mobileMenu.classList.contains('active')) {
+                        menuIcon.className = 'fas fa-times';
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        menuIcon.className = 'fas fa-bars';
+                        document.body.style.overflow = '';
+                    }
+                });
+                document.querySelectorAll('.mobile-menu a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.remove('active');
+                        menuIcon.className = 'fas fa-bars';
+                        document.body.style.overflow = '';
+                    });
+                });
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target) && mobileMenu.classList.contains('active')) {
+                        mobileMenu.classList.remove('active');
+                        menuIcon.className = 'fas fa-bars';
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+
+            // ========== GALLERY ==========
+            const galleryGrid = document.getElementById('gallery-grid');
+            function loadGalleryItems(filter = currentFilter) {
+                if (!galleryGrid) return;
+                galleryGrid.innerHTML = '<div class="spinner"></div>';
+                setTimeout(() => {
+                    let filtered = galleryData;
+                    if (filter !== 'all') filtered = galleryData.filter(item => item.category === filter);
+                    const toShow = filtered;
+                    if (toShow.length === 0) {
+                        galleryGrid.innerHTML = '<div class="no-items">No images found</div>';
+                        return;
+                    }
+                    galleryGrid.innerHTML = toShow.map(item => `
+                        <div class="gallery-item" data-category="${item.category}">
+                            <img src="${item.img}" alt="${item.title}" loading="lazy" onerror="this.src='https://via.placeholder.com/600x800?text=Placeholder'">
+                            <div class="gallery-item-overlay">
+                                <h3>${item.title}</h3>
+                                <p>${item.category} • ${item.location}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }, 500);
+            }
+            loadGalleryItems();
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentFilter = this.dataset.filter;
+                    loadGalleryItems(currentFilter);
+                });
+            });
+
+            // ========== SMOOTH SCROLL ==========
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const navHeight = document.querySelector('.navbar').offsetHeight;
+                        window.scrollTo({ top: target.offsetTop - navHeight, behavior: 'smooth' });
+                        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                        this.classList.add('active');
+                    }
+                });
+            });
+
+            // ========== BACK TO TOP ==========
+            const backTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) backTop.classList.add('show');
+                else backTop.classList.remove('show');
+            });
+            backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+            // ========== CONTACT FORM SIMULATION ==========
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('formMessage');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const submitBtn = this.querySelector('.submit-btn');
+                    const original = submitBtn.innerHTML;
+                    submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+                    submitBtn.disabled = true;
+                    setTimeout(() => {
+                        formMessage.className = 'form-message success';
+                        formMessage.innerHTML = 'Thank you! Your inquiry has been sent successfully. I will contact you soon.';
+                        this.reset();
+                        submitBtn.innerHTML = original;
+                        submitBtn.disabled = false;
+                        setTimeout(() => {
+                            formMessage.style.display = 'none';
+                            formMessage.className = 'form-message';
+                        }, 5000);
+                    }, 1500);
+                });
+            }
+
+            // ========== SHOWREEL PLAY BUTTONS ==========
+            document.querySelectorAll('.showreel-video').forEach(container => {
+                const video = container.querySelector('video');
+                const btn = container.querySelector('.showreel-play');
+                const icon = btn ? btn.querySelector('i') : null;
+                if (!video || !btn || !icon) return;
+
+                const setPlayIcon = (isPlaying) => {
+                    icon.className = isPlaying ? 'fas fa-pause' : 'fas fa-play';
+                };
+
+                btn.addEventListener('click', () => {
+                    if (video.paused) video.play();
+                    else video.pause();
+                });
+                video.addEventListener('play', () => setPlayIcon(true));
+                video.addEventListener('pause', () => setPlayIcon(false));
+                video.addEventListener('ended', () => setPlayIcon(false));
+            });
+
+            // ========== ADMIN MODAL ==========
+            const modal = document.getElementById('adminModal');
+            const adminBtn = document.getElementById('adminBtn');
+            const mobileAdminBtn = document.getElementById('mobileAdminBtn');
+            const closeBtn = document.querySelector('.close');
+            const modalLogin = document.getElementById('modalLoginBtn');
+            const modalError = document.getElementById('modalError');
+
+            function openModal() { modal.classList.add('active'); }
+            function closeModal() { modal.classList.remove('active'); modalError.textContent = ''; }
+
+            adminBtn.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+            mobileAdminBtn.addEventListener('click', (e) => { e.preventDefault(); openModal(); });
+            closeBtn.addEventListener('click', closeModal);
+            window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+            modalLogin.addEventListener('click', () => {
+                const user = document.getElementById('adminUsername').value;
+                const pass = document.getElementById('adminPassword').value;
+                if (user === 'parvesh' && pass === 'password') {
+                    alert('Login successful! Welcome to admin panel (demo).');
+                    closeModal();
+                } else {
+                    modalError.textContent = 'Invalid username or password';
+                }
+            });
+
+            // ========== ACTIVE SECTION HIGHLIGHT ==========
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section[id]');
+                const navLinks = document.querySelectorAll('.nav-link');
+                const navHeight = document.querySelector('.navbar').offsetHeight;
+                let current = '';
+                sections.forEach(section => {
+                    const top = section.offsetTop - navHeight - 100;
+                    const bottom = top + section.offsetHeight;
+                    if (window.scrollY >= top && window.scrollY < bottom) current = section.getAttribute('id');
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+                });
+            });
+
+            // ========== PARALLAX ==========
+            window.addEventListener('scroll', () => {
+                const hero = document.querySelector('.hero');
+                if (hero) hero.style.backgroundPositionY = (window.scrollY * 0.5) + 'px';
+            });
+        })();
+    </script>
+</body>
+</html>
